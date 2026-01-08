@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>মাসুম কম্পিউটার</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+   <link rel="icon" type="image/png" href="logo/MainLogo.png">
+  <style>
+    :root {
+      --primary-color: #1B5E20;
+      --secondary-color: #4CAF50;
+      --text-color: #333;
+      --light-bg: #F0F4F7;
+      --card-bg: #F9F9F9;
+      --card-hover-bg: #F9E753;
+      --accent-color: #FFC107;
+      --home-icon-color: #E74C3C;
+      --services-icon-color: #3498DB;
+      --contact-icon-color: #F39C12;
+      --about-icon-color: #9B59B6;
+      --whatsapp-icon-color: #25D366; /* WhatsApp Icon Color */
+/* বাটনের কন্টেইনার */
+.button-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: nowrap;
+    justify-content: center; /* বামে রাখতে চাইলে flex-start দিন */
+    padding: 20px 0; /* উপরে নিচে প্যাডিং */
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none; /* ফায়ারফক্সের জন্য */
+}
+
+/* ক্রম ও সাফারি ব্রাউজারের জন্য স্ক্রলবার লুকানো */
+.button-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* লিংক বাটন ডিজাইন */
+.btn-link {
+    text-decoration: none;
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 15px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: white !important; /* থিমের কালার যেন ওভাররাইড না করে */
+    background: linear-gradient(45deg, #11998e 0%, #38ef7d 100%);
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* হোভার এফেক্ট */
+.btn-link:hover {
+    transform: translateY(-3px) scale(1.05); 
+    box-shadow: 
+        0 0 15px rgba(56, 239, 125, 0.4), 
+        0 0 30px rgba(56, 239, 125, 0.2), 
+        0 0 50px rgba(17, 153, 142, 0.1);  
+    background: linear-gradient(45deg, #38ef7d 0%, #11998e 100%);
+    text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* ক্লিক এফেক্ট */
+.btn-link:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px rgba(56, 239, 125, 0.3);
+}
+      /* Main card colors */
+      --card-color-1: #D6A4A4;
+      --card-color-2: #B3C1A1;
+      --card-color-3: #95B8D1;
+      --card-color-4: #F8B195;
+      --card-color-5: #C9A4B7;
+      --card-color-6: #B3DBC0;
+      --card-color-7: #E0C79A;
+      --card-color-8: #B0A5E0;
+      --card-color-9: #93E1D8;
+      --card-color-10: #FFC6C6;
+      --card-color-11: #B7D9D3;
+      --card-color-12: #FFADAD;
+
+      /* Colors for the new popup cards, matching the small cards */
+      --popup-card-color-1: #D8436B;
+      --popup-card-color-2: #E67E22;
+      --popup-card-color-3: #8E44AD;
+      --popup-card-color-4: #16A085;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--light-bg);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+ /* --- পরিবর্তিত নতুন Preloader Styles --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff; /* সাদা ব্যাকগ্রাউন্ড */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+.loader {
+    display: flex;
+    gap: 15px; /* ডটগুলোর মধ্যে ফাঁকা জায়গা */
+}
+.loader span {
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color); /* আপনার মূল প্রাইমারি রঙ */
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+/* প্রতিটি ডটের জন্য অ্যানিমেশন ডিলে */
+.loader span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+.loader span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+/* বাউন্স করার জন্য কীফ্রেম অ্যানিমেশন */
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+    
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block; /* Ensures the link takes up the full card space */
+    }
+    
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s;
+    }
+    .popup-content {
+      background: linear-gradient(135deg, #1B5E20, #4CAF50);
+      color: #FFFFFF;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      position: relative;
+      border: 2px solid white;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .popup-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #FFF;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    .popup-content h3 {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .popup-content p {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 400;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    #cardPopup {
+      align-items: flex-start;
+      padding-top: 50px;
+    }
+    .popup-card-content {
+      background: var(--light-bg);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      max-width: 600px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+      transform: translateY(-100%);
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    #cardPopup.is-visible .popup-card-content {
+      transform: translateY(0);
+    }
+    .popup-close-card {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+    .popup-card-content h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+    .popup-small-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .popup-card {
+      padding: 5px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 120px;
+      position: relative;
+    }
+    .popup-card-1 { background-color: var(--popup-card-color-1); }
+    .popup-card-2 { background-color: var(--popup-card-color-2); }
+    .popup-card-3 { background-color: var(--popup-card-color-3); }
+    .popup-card-4 { background-color: var(--popup-card-color-4); }
+    .popup-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .popup-card-header {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      width: calc(100% - 20px);
+      justify-content: flex-start;
+    }
+    .popup-card-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .popup-card-header .dot.red { background-color: #ff605c; }
+    .popup-card-header .dot.yellow { background-color: #ffbd44; }
+    .popup-card-header .dot.green { background-color: #00ca4e; }
+    .popup-card-inner {
+      background-color: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      width: calc(100% - 20px);
+      text-align: center;
+      transition: background-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      margin-bottom: 5px;
+    }
+    .popup-card:hover .popup-card-inner {
+      background-color: var(--card-hover-bg);
+    }
+    .popup-card i {
+      font-size: 30px;
+      color: var(--secondary-color);
+      margin-bottom: 5px;
+      transition: color 0.4s ease, transform 0.4s ease;
+    }
+    .popup-card:hover i {
+      color: var(--primary-color);
+      animation: spin 0.8s linear;
+    }
+    .popup-card p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-color);
+      text-align: center;
+    }
+    
+    /* Original Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 500px;
+      background: #FFFFFF;
+      color: var(--text-color);
+      position: fixed;
+      left: -245px;
+      top: 100px;
+      overflow-y: auto;
+      transition: left 0.8s ease-in-out;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+      border-right: 2px solid #CCCCCC;
+    }
+    .sidebar:hover {
+      left: 0;
+      background-color: var(--card-hover-bg);
+    }
+    .sidebar-logo {
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      transition: transform 0.3s ease;
+    }
+    .sidebar:hover .sidebar-logo {
+      transform: rotate(360deg);
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .sidebar-menu li {
+      margin: 5px 0;
+      border-radius: 8px;
+    }
+    .sidebar-menu a {
+      text-decoration: none;
+      color: var(--text-color);
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .sidebar-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.5);
+      transform: scale(1.02);
+      color: var(--primary-color);
+    }
+    .sidebar-menu a i {
+      font-size: 24px;
+      width: 40px;
+      transition: color 0.3s ease;
+    }
+    .home-icon { color: var(--home-icon-color); }
+    .services-icon { color: var(--services-icon-color); }
+    .contact-icon { color: var(--contact-icon-color); }
+    .about-icon { color: var(--about-icon-color); }
+    .whatsapp-icon { color: var(--whatsapp-icon-color); }
+    .sidebar-menu a:hover i {
+      color: var(--primary-color);
+    }
+    .sidebar-menu a span {
+      margin-left: 15px;
+    }
+
+    /* --- পরিবর্তিত হেডার স্টাইল --- */
+    header {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 10px 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      position: relative;
+    }
+    /* --- পরিবর্তিত সোশ্যাল মিডিয়া আইকন স্টাইল --- */
+    .social-media {
+      display: flex;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .social-media a {
+      color: white;
+      font-size: 22px;
+      text-decoration: none;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .social-media a:hover {
+      transform: scale(1.2);
+      color: var(--accent-color);
+    }
+
+    .slider {
+      background: var(--accent-color);
+      color: var(--primary-color);
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .slider p {
+      margin: 0;
+      white-space: nowrap;
+      animation: marquee 30s linear infinite;
+    }
+    .icon-section {
+      background-color: #E6F3FF;
+      padding: 15px;
+      text-align: center;
+      margin: 15px auto;
+      max-width: 1200px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .large-card-link-wrapper {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      width: 100%;
+      max-width: 400px;
+    }
+    .large-card-wrapper {
+      background-color: #2980B9;
+      padding: 5px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 120px;
+      position: relative;
+    }
+    .large-card-wrapper:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .large-card-header {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      width: calc(100% - 20px);
+      justify-content: flex-start;
+    }
+    .large-card-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .large-card-header .dot.red { background-color: #ff605c; }
+    .large-card-header .dot.yellow { background-color: #ffbd44; }
+    .large-card-header .dot.green { background-color: #00ca4e; }
+    .large-card-inner {
+      background-color: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      width: calc(100% - 20px);
+      text-align: center;
+      transition: background-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      margin-bottom: 5px;
+    }
+    .large-card-wrapper:hover .large-card-inner {
+      background-color: var(--card-hover-bg);
+    }
+    .large-card-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 5px;
+    }
+    .large-card-inner h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1B5E20;
+      margin-bottom: 3px;
+    }
+    .large-card-inner p {
+      font-size: 10px;
+      color: var(--text-color);
+      margin: 0;
+    }
+    .right-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-container {
+      background: linear-gradient(135deg, #16A085, #2980B9);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      color: white;
+      text-align: center;
+    }
+    .icon-container h3 {
+      margin: 0 0 15px;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .icon-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .icon-item {
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.4s ease, filter 0.4s ease;
+      animation: fadeIn 1s ease-in-out forwards;
+      opacity: 0;
+    }
+    .icon-item:nth-child(1) { animation-delay: 0.1s; }
+    .icon-item:nth-child(2) { animation-delay: 0.2s; }
+    .icon-item:nth-child(3) { animation-delay: 0.3s; }
+    .icon-item:nth-child(4) { animation-delay: 0.4s; }
+    .icon-item:nth-child(5) { animation-delay: 0.5s; }
+    .icon-item i {
+      font-size: 48px;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+    .icon-item:hover {
+      transform: translateY(-8px) scale(1.1);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .icon-message {
+      font-size: 20px;
+      font-weight: 500;
+      margin-top: 15px;
+      color: var(--primary-color);
+    }
+    .services, .section {
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1200px;
+      border-radius: 15px;
+    }
+    .services h2, .section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-color);
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .services h2::after, .section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--secondary-color);
+      border-radius: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .card {
+      padding: 20px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+    .grid .card-link:nth-child(10n+1) .card, .grid > .card:nth-child(10n+1) { background-color: var(--card-color-1); }
+    .grid .card-link:nth-child(10n+2) .card, .grid > .card:nth-child(10n+2) { background-color: var(--card-color-2); }
+    .grid .card-link:nth-child(10n+3) .card, .grid > .card:nth-child(10n+3) { background-color: var(--card-color-3); }
+    .grid .card-link:nth-child(10n+4) .card, .grid > .card:nth-child(10n+4) { background-color: var(--card-color-4); }
+    .grid .card-link:nth-child(10n+5) .card, .grid > .card:nth-child(10n+5) { background-color: var(--card-color-5); }
+    .grid .card-link:nth-child(10n+6) .card, .grid > .card:nth-child(10n+6) { background-color: var(--card-color-6); }
+    .grid .card-link:nth-child(10n+7) .card, .grid > .card:nth-child(10n+7) { background-color: var(--card-color-7); }
+    .grid .card-link:nth-child(10n+8) .card, .grid > .card:nth-child(10n+8) { background-color: var(--card-color-8); }
+    .grid .card-link:nth-child(10n+9) .card, .grid > .card:nth-child(10n+9) { background-color: var(--card-color-9); }
+    .grid .card-link:nth-child(10n+10) .card, .grid > .card:nth-child(10n+10) { background-color: var(--card-color-10); }
+
+    .card:hover {
+      background-color: var(--card-hover-bg) !important;
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .card i {
+      font-size: 50px;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--secondary-color);
+      transition: color 0.4s ease, transform 0.4s ease;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .card:hover i {
+      color: var(--primary-color);
+      animation: spin 0.8s linear;
+    }
+    /* --- পরিবর্তিত ফুটার স্টাইল --- */
+    footer {
+      background: var(--primary-color);
+      color: white;
+      text-align: center;
+      padding: 30px 20px; /* Padding কমানো হলো */
+      margin-top: 20px;
+    }
+    footer p {
+      margin: 0;
+      font-size: 16px;
+    }
+    /* ফুটারের সোশ্যাল মিডিয়া আইকনের জন্য নতুন স্টাইল */
+    footer .social-media {
+      justify-content: center;
+      margin-top: 15px; /* উপরের টেক্সট থেকে দূরত্ব */
+    }
+    footer .social-media a {
+      font-size: 24px; /* আইকনের সাইজ একটু বড় করা হলো */
+    }
+    /* --- Footer Contact Info --- */
+    .contact-info {
+        margin-bottom: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 20px;
+    }
+    .contact-info h4 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .contact-info p {
+        margin: 8px 0;
+        font-size: 16px;
+    }
+    .contact-info p i {
+        margin-right: 10px;
+        color: var(--accent-color);
+        width: 20px; /* To align the text */
+        text-align: center;
+    }
+
+    /* --- UPDATED small-cards-container --- */
+    .small-cards-container {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+        margin: 20px auto;
+        max-width: 1200px;
+        padding: 0 20px;
+    }
+    .small-card {
+      padding: 5px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 120px;
+      position: relative;
+    }
+    .small-card-1 { background-color: #D8436B; }
+    .small-card-2 { background-color: #E67E22; }
+    .small-card-3 { background-color: #8E44AD; }
+    .small-card-4 { background-color: #16A085; }
+    .small-card-5 { background-color: #2980B9; }
+    .small-card-6 { background-color: #F1C40F; }
+    .small-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .small-card-header {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      width: calc(100% - 20px);
+      justify-content: flex-start;
+    }
+    .small-card-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .small-card-header .dot.red { background-color: #ff605c; }
+    .small-card-header .dot.yellow { background-color: #ffbd44; }
+    .small-card-header .dot.green { background-color: #00ca4e; }
+    .small-card-inner {
+      background-color: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      width: calc(100% - 20px);
+      text-align: center;
+      transition: background-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      margin-bottom: 5px;
+    }
+    .small-card:hover .small-card-inner {
+      background-color: var(--card-hover-bg);
+    }
+    .small-card i {
+      font-size: 30px;
+      color: var(--secondary-color);
+      margin-bottom: 5px;
+      transition: color 0.4s ease, transform 0.4s ease;
+    }
+    .small-card:hover i {
+      color: var(--primary-color);
+      animation: spin 0.8s linear;
+    }
+    .small-card p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-color);
+      text-align: center;
+    }
+    
+    /* WhatsApp Popup Styles */
+    #whatsappPopup .popup-content {
+        gap: 15px;
+    }
+    #whatsappNumber {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        width: 90%;
+        font-size: 16px;
+        text-align: center;
+    }
+    #sendWhatsappMsgBtn {
+        background-color: var(--whatsapp-icon-color);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    #sendWhatsappMsgBtn:hover {
+        background-color: #128C7E;
+        transform: scale(1.05);
+    }
+
+    /* --- UPDATED MODAL STYLES --- */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 3000;
+        padding: 15px;
+        backdrop-filter: blur(4px);
+    }
+    .modal-container {
+        background: linear-gradient(145deg, rgba(227, 242, 253, 0.8), rgba(240, 248, 255, 0.6));
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        animation: scrollIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes scrollIn {
+        from { transform: translateY(100vh); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--primary-color);
+    }
+    .modal-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin: 0;
+    }
+    .modal-close-btn {
+        background: #e2e2e2;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #555;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+    .modal-close-btn:hover {
+        background: var(--home-icon-color);
+        color: white;
+        transform: rotate(90deg);
+    }
+    .modal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 20px;
+    }
+    .modal-grid .card {
+        min-height: 150px;
+        font-size: 15px;
+    }
+    .modal-grid .card i {
+        font-size: 40px;
+    }
+    /* Applying colors to modal cards */
+    .modal-grid .card-link:nth-child(12n+1) .card { background-color: var(--card-color-1); }
+    .modal-grid .card-link:nth-child(12n+2) .card { background-color: var(--card-color-2); }
+    .modal-grid .card-link:nth-child(12n+3) .card { background-color: var(--card-color-3); }
+    .modal-grid .card-link:nth-child(12n+4) .card { background-color: var(--card-color-4); }
+    .modal-grid .card-link:nth-child(12n+5) .card { background-color: var(--card-color-5); }
+    .modal-grid .card-link:nth-child(12n+6) .card { background-color: var(--card-color-6); }
+    .modal-grid .card-link:nth-child(12n+7) .card { background-color: var(--card-color-7); }
+    .modal-grid .card-link:nth-child(12n+8) .card { background-color: var(--card-color-8); }
+    .modal-grid .card-link:nth-child(12n+9) .card { background-color: var(--card-color-9); }
+    .modal-grid .card-link:nth-child(12n+10) .card { background-color: var(--card-color-10); }
+    .modal-grid .card-link:nth-child(12n+11) .card { background-color: var(--card-color-11); }
+    .modal-grid .card-link:nth-child(12n+12) .card { background-color: var(--card-color-12); }
+
+    /* --- নতুন সংযোজন: Scroll to Top Button Styles --- */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--primary-color);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 50px; /* Vertically center the icon */
+      font-size: 22px;
+      z-index: 1001;
+      cursor: pointer;
+      display: none; /* Initially hidden */
+      transition: opacity 0.4s, transform 0.4s;
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    .scroll-to-top.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-to-top:hover {
+      background-color: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    /* Media Queries for Responsiveness */
+    @media (max-width: 900px) {
+      .icon-section {
+        flex-direction: column;
+      }
+      .large-card-link-wrapper {
+        margin-bottom: 20px;
+      }
+      .popup-small-cards {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .small-cards-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+        header {
+            flex-direction: column; /* ছোট স্ক্রিনে আইকন নিচে দেখাবে */
+            gap: 8px;
+        }
+        header h1 {
+            font-size: 22px; 
+        }
+        .social-media a {
+            font-size: 18px;
+        }
+        .grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .small-cards-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+     @media (max-width: 400px) {
+        .grid, .small-cards-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+	  
+    }
+  </style>
+</head>
+<body>
+
+  <!-- নতুন সংযোজন: Preloader -->
+<div id="preloader">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+  <!-- Main content area -->
+  <div class="sidebar">
+    <i class="fa-solid fa-laptop sidebar-logo"></i>
+    <ul class="sidebar-menu">
+      <li><a href="#"><i class="fa-solid fa-home home-icon"></i> <span>হোম</span></a></li>
+      <li><a href="#services"><i class="fa-solid fa-gears services-icon"></i> <span>সার্ভিসসমূহ</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-envelope contact-icon"></i> <span>যোগাযোগ</span></a></li>
+      <li><a href="#" id="whatsappBtn"><i class="fa-brands fa-whatsapp whatsapp-icon"></i> <span>WhatsApp</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-circle-info about-icon"></i> <span>আমাদের সম্পর্কে</span></a></li>
+    </ul>
+  </div>
+
+  <header>
+    <h1>মাসুম কম্পিউটার</h1>
+    <div class="social-media">
+      <a href="https://gemini.google.com/u/0/app" target="_blank" title="Gemene AI"><i class="fa-solid fa-paintbrush"></i></a>
+	  <a href="To Do List/To Do List.html" target="_blank" title="To Do List"><i class="fa-regular fa-circle-check"></i></i></a>
+      <a href="Mony Counter/Mony Counter.html" target="_blank" title="Mony Counter"><i class="fa-solid fa-bangladeshi-taka-sign"></i></a>
+      <a href="Convert Tools/Convert Tools.html" target="_blank" title="Photo Convert"><i class="fa-solid fa-people-arrows"></i></a>
+      <a href="Prompt/Prompt.html" target="_blank" title="Prompt"><i class="fa-solid fa-clipboard-list"></i></a>
+      <a href="Sales Tools/Sales Tools.html" target="_blank" title="Sales Tools"><i class="fa-solid fa-chart-line"></i></a>
+    </div>
+  </header>
+  <div class="slider">
+    <p>👉 আমাদের সার্ভিস সমূহঃ ছবি তোলা • ফটোকপি • ফ্লেক্সিলোড • বিদ্যুৎ বিল • লেমিনেটিং • স্ক্যান • টাইপ • মেইল • নতুন ভোটার আবেদন • ভোটার আইডি কার্ড সংশোধন • পাসপোর্ট আবেদন • পুলিশ ক্লিয়ারেন্স • কোভিড‑১৯ টিকার আবেদন • টিকা সনদ • ভূমি খাজনা • প্রিন্ট পর্চার অনলাইন কপি • অনলাইনে চাকরির আবেদন • ট্রেন টিকিট • 👈</p>
+  </div>
+  
+  <!-- Popup for "Bismillah" message -->
+  <div id="offerPopup" class="popup-overlay">
+    <div class="popup-content">
+      <button class="popup-close" id="offerCloseBtn" aria-label="পপ-আপ বন্ধ করুন">&times;</button>
+      <h3 style="direction: rtl;">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</h3>
+      <p>বিসমিল্লাহির রাহমানির রাহিম</p>
+    </div>
+  </div>
+
+  <!-- WhatsApp Popup -->
+  <div id="whatsappPopup" class="popup-overlay">
+    <div class="popup-content">
+      <button class="popup-close" id="whatsappCloseBtn" aria-label="পপ-আপ বন্ধ করুন">&times;</button>
+      <h3>WhatsApp এ মেসেজ দিন</h3>
+      <p style="font-size: 15px;">গ্রাহকের ১১ ডিজিটের নাম্বারটি লিখুন</p>
+      <input type="tel" id="whatsappNumber" placeholder="01712949226">
+      <button id="sendWhatsappMsgBtn">মেসেজ পাঠান</button>
+    </div>
+  </div>
+
+  <!-- Popup for the four cards -->
+  <div id="cardPopup" class="popup-overlay">
+    <div class="popup-card-content">
+      <button class="popup-close-card" id="cardCloseBtn" aria-label="পপ-আপ বন্ধ করুন">&times;</button>
+      <h3>বিশেষ সার্ভিসসমূহ</h3>
+      <div class="popup-small-cards">
+        <a href="https://ibas.finance.gov.bd/acs/general/sales#/home/dashboard" target="_blank" class="card-link">
+          <div class="popup-card popup-card-1">
+            <div class="popup-card-header">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="popup-card-inner">
+              <i class="fa-solid fa-hand-holding-dollar"></i><p>অনলাইন পেমেন্ট</p>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="card-link">
+          <div class="popup-card popup-card-2">
+            <div class="popup-card-header">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="popup-card-inner">
+              <i class="fa-solid fa-mobile-screen"></i><p>মোবাইল রিচার্জ</p>
+            </div>
+          </div>
+        </a>
+        <a href="https://www.ilovepdf.com/" target="_blank" class="card-link">
+          <div class="popup-card popup-card-3">
+            <div class="popup-card-header">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="popup-card-inner">
+              <i class="fa-solid fa-file-pdf"></i><p>PDF তৈরি</p>
+            </div>
+          </div>
+        </a>
+        <a href="http://www.xiclassadmission.gov.bd/" target="_blank" class="card-link">
+          <div class="popup-card popup-card-4">
+            <div class="popup-card-header">
+              <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <div class="popup-card-inner">
+              <i class="fa-solid fa-graduation-cap"></i><p>ভর্তি আবেদন</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="icon-section">
+    <a href="https://mc26.netlify.app/" target="_blank" class="large-card-link-wrapper">
+      <div class="large-card-wrapper">
+        <div class="large-card-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        </div>
+        <div class="large-card-inner">
+          <!-- এখানে আপনার দোকানের আসল ছবি বা লোগো যোগ করতে পারেন -->
+          <img src="https://placehold.co/400x150/52c676/000?text=MASUM+COMPUTER" alt="Masum Computer" class="large-card-image" onerror="this.onerror=null;this.src='https://placehold.co/400x150/cccccc/000?text=Image+Not+Found';">
+          <h3>মাসুম কম্পিউটার</h3>
+          <p>আপনার ডিজিটাল সেবার নির্ভরযোগ্য প্রতিষ্ঠান</p>
+        </div>
+      </div>
+    </a>
+    <div class="right-content">
+      <div class="icon-container">
+        <h3>মাসুম কম্পিউটার</h3>
+        <div class="icon-grid">
+          <div class="icon-item"><i class="fa-solid fa-id-card"></i></div>
+          <div class="icon-item"><i class="fa-solid fa-passport"></i></div>
+          <div class="icon-item"><i class="fa-solid fa-print"></i></div>
+          <div class="icon-item"><i class="fa-solid fa-camera-retro"></i></div>
+          <div class="icon-item"><i class="fa-solid fa-file-invoice"></i></div>
+        </div>
+      </div>
+      <div class="icon-message">
+        আপনার ডিজিটাল সেবার নির্ভরযোগ্য প্রতিষ্ঠান
+      </div>
+    </div>
+  </div>
+
+  <section class="small-cards-container">
+    <a href="https://www.epassport.gov.bd/landing" target="_blank" class="card-link">
+      <div class="small-card small-card-3">
+        <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+        <div class="small-card-inner"><i class="fa-solid fa-passport"></i><p>পাসপোর্ট</p></div>
+      </div>
+    </a>
+    <a href="https://www.achallan.gov.bd/acs/v2/general/home?ReturnUrl=%2Facs%2F#/home/dashboard" target="_blank" class="card-link">
+      <div class="small-card small-card-4">
+        <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+        <div class="small-card-inner"><i class="fa-solid fa-file-invoice-dollar"></i><p>পাসপোর্ট ফি জমাদান</p></div>
+      </div>
+    </a>
+    <a href="https://www.remove.bg/" target="_blank" class="card-link">
+      <div class="small-card small-card-2">
+        <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+        <div class="small-card-inner"><i class="fa-solid fa-syringe"></i><p>ব্যাকগ্রাউন্ড রিমুভ</p></div>
+      </div>
+    </a>
+    <a href="https://www.cutout.pro/photo-enhancer-sharpener-upscaler" target="_blank" class="card-link">
+      <div class="small-card small-card-1">
+        <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+        <div class="small-card-inner"><i class="fa-solid fa-photo-film"></i><p>Photo Enhancer</p></div>
+      </div>
+    </a>
+<a href="Photo/photo.html" target="_blank" class="card-link">
+  <div class="small-card small-card-5">
+    <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+    <div class="small-card-inner"><i class="fa-solid fa-print"></i><p>ফটো প্রিন্ট</p></div>
+  </div>
+</a>
+<a href="JPG to PDF/JPG to PDF.html" target="_blank" class="card-link">	
+      <div class="small-card small-card-6">
+        <div class="small-card-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+        <div class="small-card-inner"><i class="fa-solid fa-file-pdf"></i><p>JPG TO PDF</p></div>
+      </div>
+    </a>
+  </section>
+<div class="button-row">
+    <a href="http://www.nu.ac.bd/admissions" target="_blank" class="btn-link">NU ভর্তি</a>
+    <a href="https://gsa.teletalk.com.bd" target="_blank" class="btn-link">সরকারি স্কুল ভর্তি</a>
+	<a href="Download/Emergency File/Land.docx" download="Land.docx" class="btn-link"><i class="fa-solid fa-clipboard-list"></i> Land file</a>
+	<a href="Download/Download.html" target="_blank" class="btn-link" title="Open HTML File"><i class="fa-solid fa-clipboard-list"></i> GPS</a>
+    <a href="https://customer.nesco.gov.bd/post/bill" target="_blank" class="btn-link">Nesco Bill</a>
+    <a href="http://ems.nu.ac.bd/student-login" target="_blank" class="btn-link">NU Form Fill-up</a>
+    <a href="http://twtms.dpe.gov.bd/user/dashboard" target="_blank" class="btn-link">TWTMS</a>
+    <a href="https://www.instagram.com" target="_blank" class="btn-link">ইনস্টাগ্রাম</a>
+    <a href="https://twitter.com" target="_blank" class="btn-link">টুইটার</a>
+</div>
+  <section class="services" id="services">
+    <h2>আমাদের প্রধান সার্ভিসসমূহ</h2>
+    <div class="grid">
+	        <div class="card" data-modal-title="ভূমি সেবা" data-links='[{"title": "ই-পরচা", "url": "https://dlrms.land.gov.bd/", "icon": "fa-map"}, {"title": "ই-নামজারি", "url": "https://mutation.land.gov.bd/", "icon": "fa-landmark"}, {"title": "ভূমি উন্নয়ন কর", "url": "https://ldtax.gov.bd/citizen/register", "icon": "fa-hand-holding-dollar"}]'><i class="fa-solid fa-map"></i>ভূমি সেবা</div>
+		    <div class="card" data-modal-title="NID সার্ভিস" data-links='[{"title": "NID Reg.", "url": "https://services.nidw.gov.bd/nid-pub/claim-account", "icon": "fa-id-card"}, {"title": "NEW NID REG.", "url": "https://services.nidw.gov.bd/nid-pub/register-account", "icon": "fa-pen-to-square"},{"title": "NID Login.", "url": "https://services.nidw.gov.bd/nid-pub/", "icon": "fa-pen-to-square"}]'><i class="fa-solid fa-id-card"></i>NID সার্ভিস</div>
+      	    <div class="card" data-modal-title="PDF টুলস" data-links='[{"title": "JPG to PDF", "url": "https://www.ilovepdf.com/jpg_to_pdf", "icon": "fa-file-arrow-down"},{"title": "JPG to PDF", "url": "https://smallpdf.com/jpg-to-pdf", "icon": "fa-file-arrow-down"},{"title": "PDF to JPG", "url": "https://www.ilovepdf.com/pdf_to_jpg", "icon": "fa-file-arrow-up"}, {"title": "PDF পেজ ডিলিট", "url": "https://www.ilovepdf.com/remove-pages", "icon": "fa-file-circle-minus"}]'><i class="fa-solid fa-file-pdf"></i></i>PDF টুলস</div>   
+            <div class="card" data-modal-title="জন্ম নিবন্ধন" data-links='[{"title": "জন্ম নিবন্ধন সংশোধন", "url": "https://bdris.gov.bd/br/correction", "icon": "fa-baby-carriage"}, {"title": "জন্ম নিবন্ধন যাচাই", "url": "https://everify.bdris.gov.bd/", "icon": "fa-file-shield"}]'><i class="fa-solid fa-baby-carriage"></i>জন্ম নিবন্ধন</div>
+            <a href="https://pcc.police.gov.bd/ords/f?p=PCC:LOGIN_DESKTOP:" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-user-shield"></i>পুলিশ ক্লিয়ারেন্স</div></a>
+            <div class="card" data-modal-title="ছবি এডিটিং" data-links='[{"title": "ব্যাকগ্রাউন্ড রিমুভার", "url": "https://www.remove.bg/", "icon": "fa-eraser"}, {"title": "ছবি ক্লিয়ার করুন", "url": "https://www.cutout.pro/photo-enhancer-sharpener-upscaler", "icon": "fa-wand-magic-sparkles"}, {"title": "সাদা-কালো রঙিন করুন", "url": "https://palette.fm/", "icon": "fa-palette"}, {"title": "পাসপোর্ট সাইজ ছবি", "url": "https://www.cutout.pro/passport-photo-maker/upload", "icon": "fa-camera-retro"}]'><i class="fa-solid fa-camera-retro"></i>ছবি এডিটিং</div>
+            <a href="https://etaxnbr.gov.bd/#/landing-page" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-money-bill-transfer"></i>ই-টিন সার্টিফিকেট</div></a>
+            <div class="card" data-modal-title="পাসপোর্ট" data-links='[{"title": "ই-পাসপোর্ট আবেদন", "url": "https://www.epassport.gov.bd/landing", "icon": "fa-passport"}, {"title": "পাসপোর্ট স্ট্যাটাস", "url": "https://www.epassport.gov.bd/authorization/application-status", "icon": "fa-file-import"}, {"title": "পাসপোর্ট ফি জমাদান", "url": "https://www.achallan.gov.bd/acs/v2/general/home?ReturnUrl=%2Facs%2F#/home/dashboard", "icon": "fa-file-invoice-dollar"}]'><i class="fa-solid fa-passport"></i>পাসপোর্ট</div>
+            <a href="https://bangla.plus/bijoy-unicode-converter/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-keyboard"></i>ইউনিকোড টু বিজয়</div></a>
+			<a href="https://bsp.brta.gov.bd/login" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-car"></i>ড্রাইভিং লাইসেন্স</div></a>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>শিক্ষা সংক্রান্ত</h2>
+    <div class="grid">
+         <div class="card" data-modal-title="প্রাথমিক শিক্ষা" data-links='[{"title":"উপবৃত্তি PESP","url":"https://pesp.finance.gov.bd/pesp/login","icon":"fa-money-bill-wave"},{"title":"IPEMIS Login","url":"https://login.ipemis.dpe.gov.bd/login","icon":"fa-school-lock"},{"title":"CRVS Login","url":"http://crvs.dpe.gov.bd/#/pages/authentication/login","icon":"fa-children"},{"title":"iBAS বেতন নির্ধারণ","url":"https://ibas.finance.gov.bd/ibas2/Fixation","icon":"fa-hand-holding-dollar"},{"title":"পেনশন","url":"https://www.cafopfm.gov.bd/","icon":"fa-person-cane"},{"title":"NCTB","url":"http://www.nctb.gov.bd/","icon":"fa-book"},{"title":"iBAS++","url":"https://ibas.finance.gov.bd/","icon":"fa-calculator"},{"title":"MOPME","url":"https://mopme.gov.bd/","icon":"fa-building-user"},{"title":"DPE","url":"http://www.dpe.gov.bd/","icon":"fa-landmark-flag"},{"title":"My School","url":"http://myschool.eis.dpe.gov.bd/#","icon":"fa-school-flag"},{"title":"NAPE","url":"http://www.nape.gov.bd/","icon":"fa-chalkboard-user"},{"title":"E-Primary School","url":"http://180.211.137.51:8080/login.aspx","icon":"fa-computer"}]'><i class="fa-solid fa-child-reaching"></i>প্রাথমিক শিক্ষা</div>
+         <div class="card" data-modal-title="মাদ্রাসা শিক্ষা" data-links='[{"title":"অধিদপ্তর","url":"https://dme.gov.bd/","icon":"fa-money-bill-wave"},{"title":"শিক্ষা বিভাগ","url":"https://tmed.gov.bd/","icon":"fa-school-lock"},{"title":"শিক্ষা বোর্ড","url":"https://bmeb.gov.bd/","icon":"fa-children"},{"title":"Ministry of Education","url":"https://www.ebmeb.gov.bd/","icon":"fa-hand-holding-dollar"},{"title":"Madrasah Nobayon","url":"https://efiling.ebmeb.gov.bd/index.php/applicant","icon":"fa-person-cane"},{"title":"Madrasa result","url":"https://eboardresults.com/v2/home","icon":"fa-book"},{"title":"উপবৃত্তি","url":"https://hsp.pmeat.gov.bd/HSP-MIS/login","icon":"fa-calculator"},{"title":"MPO Sheet","url":"http://www.dme.gov.bd/","icon":"fa-calculator"}]'><i class="fa-solid fa-child-reaching"></i>মাদ্রাসা শিক্ষা</div>	   
+         <div class="card" data-modal-title="জাতীয় বিশ্ববিদ্যালয়" data-links='[{"title":"Admission","url":"http://app11.nu.edu.bd/","icon":"fa-money-bill-wave"},{"title":"জাতীয় বিশ্ববিদ্যালয়","url":"https://www.nu.ac.bd/","icon":"fa-school-lock"},{"title":"Form Fillup","url":"http://ems.nu.ac.bd/student-login","icon":"fa-children"}]'><i class="fa-solid fa-child-reaching"></i>জাতীয় বিশ্ববিদ্যালয়</div>	   	  
+        <div class="card" data-modal-title="বোর্ড পরীক্ষার ফলাফল" data-links='[{"title": "সকল বোর্ড রেজাল্ট", "url": "http://www.educationboardresults.gov.bd/", "icon": "fa-square-poll-vertical"}, {"title": "মার্কশীটসহ রেজাল্ট", "url": "https://eboardresults.com/v2/home", "icon": "fa-graduation-cap"},{"title":"জাতীয় বিশ্ববিদ্যালয় ফলাফল","url":"http://103.113.200.7/","icon":"fa-school-lock"},{"title":"প্রাথমিক বৃত্তি ফলাফল","url":"http://180.211.137.51/"}]'><i class="fa-solid fa-square-poll-vertical"></i>বোর্ড ফলাফল</div>
+        <div class="card" data-modal-title="ভর্তি আবেদন" data-links='[{"title": "GST ভর্তি", "url": "https://gstadmission.ac.bd/", "icon": "fa-building-columns"}, {"title": "রাজশাহী বিশ্ববিদ্যালয়", "url": "https://application.ru.ac.bd/", "icon": "fa-school-flag"}, {"title": "জাহাঙ্গীরনগর", "url": "https://juniv-admission.org/", "icon": "fa-school-circle-check"}, {"title": "ঢাকা বিশ্ববিদ্যালয়", "url": "https://admeece3d99a2351788fe9eb7f85f37ebae.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508", "icon": "fa-dharmachakra"}]'><i class="fa-solid fa-graduation-cap"></i>বিশ্ববিদ্যালয় ভর্তি</div>
+        <div class="card" data-modal-title="শিক্ষা বোর্ড ও অধিদপ্তর" data-links='[{"title": "মাধ্যমিক ও উচ্চশিক্ষা", "url": "http://www.dshe.gov.bd/", "icon": "fa-book-open-reader"}, {"title": "মাদ্রাসা বোর্ড", "url": "http://www.bmeb.gov.bd/", "icon": "fa-mosque"}]'><i class="fa-solid fa-school-flag"></i>শিক্ষা বোর্ড</div>
+        <a href="http://ngi.teletalk.com.bd/ntrca/app/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-user-tie"></i>NTRCA আবেদন</div></a>
+        <a href="http://result.dghs.gov.bd/mbbs/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-user-doctor"></i>মেডিকেল ভর্তি</div></a>
+        <a href="https://www.buet.ac.bd/web/admission" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-gears"></i>ইঞ্জিনিয়ারিং ভর্তি</div></a>
+        <a href="http://www.dshe.gov.bd/site/view/notices" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-bullhorn"></i>সকল নোটিশ</div></a>
+    </div>
+  </section>
+
+  <section class="section other-services">
+    <h2>ভিসা ও বিদেশে গমন</h2>
+    <div class="grid">
+      <div class="card" data-modal-title="ভিসা চেক" data-links='[{"title": "সৌদি ভিসা", "url": "https://visa.mofa.gov.sa/VisaPerson/GetApplicantData", "icon": "fa-brands fa-cc-visa"}, {"title": "দুবাই ভিসা", "url": "https://smartservices.icp.gov.ae/echannels/web/client/default.html#/fileValidity", "icon": "fa-plane-circle-check"}, {"title": "মালয়েশিয়া ভিসা", "url": "https://malaysiavisa.imi.gov.my/evisa/vlno_checkstatus.jsp", "icon": "fa-flag"}]'><i class="fa-brands fa-cc-visa"></i>ভিসা চেক</div>
+     	  <a href="http://www.xiclassadmission.gov.bd/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-school"></i>কলেজ ভর্তি আবেদন</div></a>
+	 <div class="card" data-modal-title="বিএমইটি" data-links='[{"title": "বিএমইটি রিপোর্ট", "url": "https://employee.oep.gov.bd/employee/registration", "icon": "fa-users"}, {"title": "আমি প্রবাসী", "url": "https://www.amiprobashi.com/download-bmet", "icon": "fa-id-card-clip"}, {"title": "PDO সার্টিফিকেট", "url": "https://training.oep.gov.bd/pdo-certificate", "icon": "fa-chalkboard-teacher"}, {"title": "বায়োমেট্রিক চেক", "url": "http://www.old.bmet.gov.bd/BMET/biocheck", "icon": "fa-fingerprint"}]'><i class="fa-solid fa-users"></i>বিএমইটি</div>
+      <div class="card" data-modal-title="মেডিকেল রিপোর্ট" data-links='[{"title": "ওয়াফিদ মেডিকেল", "url": "https://wafid.com/medical-status-search/", "icon": "fa-house-medical"}, {"title": "ফোমেমা মেডিকেল", "url": "https://eservices.imi.gov.my/myimms/FomemaStatus", "icon": "fa-stethoscope"}, {"title": "গুলশান ক্লিনিক", "url": "https://www.gulshanclinicbd.org/check-results", "icon": "fa-vial"}, {"title": "মিম মেডিকেল", "url": "https://meem.boems.co/result", "icon": "fa-file-medical"}]'><i class="fa-solid fa-file-medical"></i>মেডিকেল রিপোর্ট</div>
+      <a href="https://www.visathing.com/visa-application-form" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-file-signature"></i>ভিসা আবেদন ফরম</div></a>
+      <a href="https://flightexpert.com/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-plane-departure"></i>এয়ার টিকেট</div></a>
+      <a href="https://eticket.railway.gov.bd/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-train"></i>ট্রেন টিকেট</div></a>
+      <a href="#" class="card-link"><div class="card"><i class="fa-solid fa-shield-heart"></i>ভ্রমণ বীমা</div></a>
+      <a href="#" class="card-link"><div class="card"><i class="fa-solid fa-plane-up"></i>অনলাইন আবেদন</div></a>
+      <a href="https://www.google.com/flights" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-clock"></i>বিমানের সময়সূচী</div></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>অনলাইন টুলস</h2>
+    <div class="grid">
+      <div class="card" data-folder="jobs" data-file="application.html"><i class="fa-solid fa-briefcase"></i>চাকরির আবেদন</div>
+	  <a href="https://customer.nesco.gov.bd/post/bill" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-bolt"></i>বিদ্যুৎ বিল</div></a>
+         <a href="http://103.48.16.132/echalan/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-receipt"></i>ই-চালান</div></a>
+      <a href="http://gd.police.gov.bd" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-file-pen"></i>অনলাইন জিডি</div></a>
+      <a href="https://tinypng.com/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-file-image"></i>Image Compressor</div></a>
+      <a href="https://cloudconvert.com/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-right-left"></i>File Converter</div></a>
+      <a href="https://www.the-qrcode-generator.com/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-qrcode"></i>QR Code Generator</div></a>
+      <a href="https://www.calculator.net/age-calculator.html" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-cake-candles"></i>Age Calculator</div></a>
+      <a href="https://www.google.com/intl/bn/inputtools/try/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-keyboard"></i>Bangla Typing</div></a>
+      <a href="https://www.english-bangla.com/" target="_blank" class="card-link"><div class="card"><i class="fa-solid fa-book-atlas"></i>Online Dictionary</div></a>
+    </div>
+  </section>
+
+  <!-- NEW: Service Modal -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">সার্ভিসসমূহ</h3>
+            <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+        </div>
+        <div class="modal-grid" id="modalGrid">
+            <!-- Dynamic cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+  </div>
+
+
+  <footer>
+    <p>© <span id="current-year"></span> Masum Computer. সর্বস্বত্ব সংরক্ষিত।</p>
+    <div class="social-media">
+        <!-- এখানে আপনার আসল লিঙ্কগুলো যোগ করুন -->
+        <a href="https://uniqueseba.sa.com/one.php" target="_blank" title="Messenger"><i class="fa-solid fa-head-side-mask"></i></i></a>
+		<a href="Add cretor/Add cretor.html" target="_blank" title="Add cretor"><i class="fa-solid fa-rectangle-ad"></i></i></a>
+		<a href="Wifi/Wifi.html" target="_blank" title="Add cretor"><i class="fa-solid fa-wifi"></i></i></a>
+        <a href="https://instagram.com/your-username" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com/in/your-profile" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </footer>
+
+  <!-- নতুন সংযোজন: Scroll to Top Button -->
+  <a class="scroll-to-top" id="scrollToTopBtn" title="উপরে যান">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+  <script>
+    // --- Preloader Logic ---
+    // এই অংশটি পেইজের সমস্ত কন্টেন্ট (ছবিসহ) লোড হওয়ার পর লোডারটি সরিয়ে দেয়
+    const preloader = document.getElementById('preloader');
+    window.addEventListener('load', () => {
+      preloader.style.opacity = '0';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 500); // Fade out transition
+    });
+
+    // --- Main Script Logic ---
+    // এই অংশটি শুধু HTML ডকুমেন্ট লোড হওয়ার পর রান হবে
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Element References ---
+      const cardPopupTrigger = document.getElementById('cardPopupTrigger');
+      const cardPopup = document.getElementById('cardPopup');
+      const cardCloseBtn = document.getElementById('cardCloseBtn');
+      const offerPopup = document.getElementById('offerPopup');
+      const offerCloseBtn = document.getElementById('offerCloseBtn');
+      
+      // WhatsApp Popup Elements
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      const whatsappPopup = document.getElementById('whatsappPopup');
+      const whatsappCloseBtn = document.getElementById('whatsappCloseBtn');
+      const whatsappNumberInput = document.getElementById('whatsappNumber');
+      const sendWhatsappMsgBtn = document.getElementById('sendWhatsappMsgBtn');
+
+      // Service Modal Elements
+      const serviceModal = document.getElementById('serviceModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalGrid = document.getElementById('modalGrid');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const popupTriggerCards = document.querySelectorAll('.card[data-links], .small-card[data-links]');
+      
+      // Scroll to Top Button Element
+      const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+
+      // --- নতুন সংযোজন: ফোল্ডার ও ফাইল লিঙ্ক সিস্টেম ---
+      // এই কোডটি data-folder এবং data-file এট্রিবিউট থাকা কার্ডগুলোতে ক্লিক ইভেন্ট যোগ করে
+      const localLinkCards = document.querySelectorAll('.card[data-folder][data-file]:not([data-links])');
+      localLinkCards.forEach(card => {
+          card.addEventListener('click', () => {
+              const folder = card.getAttribute('data-folder');
+              const file = card.getAttribute('data-file');
+              if (folder && file) {
+                  // এখানে ফোল্ডার এবং ফাইলের নাম দিয়ে একটি পাথ তৈরি হয়
+                  const path = `${folder}/${file}`;
+                  // নতুন ট্যাবে লিঙ্কটি খোলা হয়
+                  window.open(path, '_blank');
+              }
+          });
+      });
+
+
+      // --- Card Popup Logic ---
+      function showCardPopup() {
+        cardPopup.style.display = 'flex';
+        setTimeout(() => cardPopup.classList.add('is-visible'), 10);
+      }
+
+      function hideCardPopup() {
+        cardPopup.classList.remove('is-visible');
+        setTimeout(() => cardPopup.style.display = 'none', 600);
+      }
+
+      if (cardPopupTrigger) cardPopupTrigger.addEventListener('click', showCardPopup);
+      if (cardCloseBtn) cardCloseBtn.addEventListener('click', hideCardPopup);
+      if (cardPopup) {
+        cardPopup.addEventListener('click', (event) => {
+          if (event.target === cardPopup) hideCardPopup();
+        });
+      }
+
+      // --- "Bismillah" Popup Logic with sessionStorage ---
+      function showOfferPopup() {
+        offerPopup.style.display = 'flex';
+      }
+
+      function hideOfferPopup() {
+        offerPopup.style.display = 'none';
+      }
+      
+      if (offerCloseBtn) offerCloseBtn.addEventListener('click', hideOfferPopup);
+
+      if (!sessionStorage.getItem('bismillahShown')) {
+        showOfferPopup();
+        sessionStorage.setItem('bismillahShown', 'true');
+        setTimeout(hideOfferPopup, 2000);
+      }
+      
+      // --- WhatsApp Popup Logic ---
+      function showWhatsappPopup() {
+        whatsappPopup.style.display = 'flex';
+      }
+      
+      function hideWhatsappPopup() {
+        whatsappPopup.style.display = 'none';
+      }
+      
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Prevent link behavior
+            showWhatsappPopup();
+        });
+      }
+      
+      if (whatsappCloseBtn) whatsappCloseBtn.addEventListener('click', hideWhatsappPopup);
+      
+      if (whatsappPopup) {
+        whatsappPopup.addEventListener('click', (event) => {
+          if (event.target === whatsappPopup) hideWhatsappPopup();
+        });
+      }
+      
+      if (sendWhatsappMsgBtn) {
+        sendWhatsappMsgBtn.addEventListener('click', () => {
+          const phoneNumber = whatsappNumberInput.value.trim();
+          if (/^01[3-9]\d{8}$/.test(phoneNumber)) {
+            const whatsappUrl = `https://wa.me/88${phoneNumber}`;
+            window.open(whatsappUrl, '_blank');
+            whatsappNumberInput.value = '';
+            hideWhatsappPopup();
+          } else {
+            whatsappNumberInput.style.border = '2px solid red';
+            setTimeout(() => {
+                whatsappNumberInput.style.border = '1px solid #ccc';
+            }, 2000);
+          }
+        });
+      }
+
+      // --- Service Modal Logic ---
+      function openServiceModal(title, linksData) {
+        modalTitle.textContent = title;
+        modalGrid.innerHTML = ''; // Clear previous cards
+
+        try {
+            const links = JSON.parse(linksData);
+            links.forEach((link) => {
+                const cardLink = document.createElement('a');
+                
+                // পরিবর্তিত অংশ: url অথবা folder/file থেকে লিঙ্ক তৈরি
+                if (link.url) {
+                    cardLink.href = link.url; // সরাসরি লিঙ্ক থাকলে ব্যবহার করবে
+                } else if (link.folder && link.file) {
+                    cardLink.href = `${link.folder}/${link.file}`; // ফোল্ডার ও ফাইল থাকলে পাথ তৈরি করবে
+                } else {
+                    cardLink.href = '#'; // কোনোটাই না থাকলে # ব্যবহার করবে
+                }
+
+                cardLink.target = '_blank';
+                cardLink.className = 'card-link';
+
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'card';
+                
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid ' + link.icon;
+
+                cardDiv.appendChild(icon);
+                cardDiv.appendChild(document.createTextNode(link.title));
+                
+                cardLink.appendChild(cardDiv);
+                modalGrid.appendChild(cardLink);
+            });
+            serviceModal.style.display = 'flex';
+        } catch (e) {
+            console.error("Error parsing links data: ", e);
+        }
+      }
+
+      function closeServiceModal() {
+        serviceModal.style.display = 'none';
+      }
+
+      popupTriggerCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const title = card.getAttribute('data-modal-title');
+            const links = card.getAttribute('data-links');
+            openServiceModal(title, links);
+        });
+      });
+
+      if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeServiceModal);
+      if(serviceModal) {
+        serviceModal.addEventListener('click', (event) => {
+            if (event.target === serviceModal) {
+                closeServiceModal();
+            }
+        });
+      }
+
+      // --- নতুন সংযোজন: Scroll to Top Logic ---
+      // যখন ব্যবহারকারী 300px নিচে স্ক্রল করবে, বাটনটি দেখা যাবে
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          scrollToTopBtn.classList.add('show');
+        } else {
+          scrollToTopBtn.classList.remove('show');
+        }
+      });
+      
+      // বাটনে ক্লিক করলে স্মুথভাবে পেইজের উপরে চলে যাবে
+      scrollToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // --- Dynamic Copyright Year ---
+      const currentYearSpan = document.getElementById('current-year');
+      if(currentYearSpan) {
+        currentYearSpan.textContent = new Date().getFullYear();
+      }
+
+    });
+  </script>
+
+</body>
+</html>
+
+
